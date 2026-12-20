@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Menú</title>
+<meta name="theme-color" content="#8b1919">
+<title>Menú | Restaurante La Costa</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -16,70 +18,195 @@
 
 body {
     font-family: 'Poppins', sans-serif;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #1e1e2f, #437281);
+    padding: 25px;
+    background: #5c3922;
+    position: relative;
+    isolation: isolate;
 }
 
+/* Fondo real del restaurante */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20px;
+    background: url('img/restaurante.webp') center center / cover no-repeat;
+    filter: blur(9px) brightness(0.85) sepia(0.25);
+    z-index: -2;
+}
+
+/* Iluminación cálida */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(100, 45, 10, 0.30),
+        rgba(255, 190, 90, 0.15),
+        rgba(45, 20, 5, 0.45)
+    );
+    z-index: -1;
+}
+
+/* Tarjeta principal */
 .container {
-    background: white;
-    width: 90%;
-    max-width: 400px;
-    padding: 40px 25px;
-    border-radius: 20px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 25px 30px;
+    background: linear-gradient(145deg, #fff5df, #f4dfb4);
+    border: 2px solid #c69a43;
+    outline: 1px solid rgba(255, 218, 140, 0.7);
+    outline-offset: 6px;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
     text-align: center;
-    animation: fadeIn 1s ease-in-out;
+    animation: entrada 0.8s ease-out;
+}
+
+/* Logo */
+.logo {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto 15px;
+    mix-blend-mode: multiply;
+    mask-image: radial-gradient(
+        ellipse closest-side,
+        black 80%,
+        transparent 100%
+    );
+    -webkit-mask-image: radial-gradient(
+        ellipse closest-side,
+        black 80%,
+        transparent 100%
+    );
 }
 
 h1 {
-    font-size: 28px;
-    margin-bottom: 10px;
-    color: #222;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 27px;
+    color: #861d1d;
+    font-weight: 700;
+    margin-bottom: 8px;
 }
 
-p {
-    font-size: 14px;
-    color: #777;
-    margin-bottom: 30px;
+.descripcion {
+    color: #795b3b;
+    font-size: 13px;
+    margin-bottom: 22px;
 }
 
+.separador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #b78b36;
+    margin: 18px 0;
+}
+
+.separador::before,
+.separador::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(
+        to right, transparent, #b78b36, transparent
+    );
+}
+
+/* Botones del menú */
 .boton {
-    display: block;
-    text-decoration: none;
-    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 19px 12px;
     margin: 15px 0;
-    border-radius: 15px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 17px;
     font-weight: 500;
-    font-size: 18px;
-    transition: 0.3s ease;
-}
-
-.bebidas {
-    background: linear-gradient(135deg, #ff9966, #ff5e62);
-    color: white;
+    transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .comida {
-    background: linear-gradient(135deg, #56ab2f, #a8e063);
-    color: white;
+    color: #fff4dc;
+    background: linear-gradient(135deg, #a32424, #741313);
+    border: 1px solid #cda553;
+    box-shadow: 0 5px 15px rgba(116,19,19,0.20);
+}
+
+.bebidas {
+    color: #741313;
+    background: linear-gradient(135deg, #fff8e8, #ecd19a);
+    border: 1px solid #ba8e38;
+    box-shadow: 0 5px 15px rgba(100,65,20,0.12);
 }
 
 .boton:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.20);
 }
 
-@keyframes fadeIn {
+.boton:active {
+    transform: scale(0.98);
+}
+
+.boton:focus-visible {
+    outline: 3px solid #79531e;
+    outline-offset: 4px;
+}
+
+.footer {
+    margin-top: 18px;
+    color: #795b3b;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@keyframes entrada {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(18px);
     }
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 22px;
+    }
+
+    .container {
+        padding: 22px 20px;
+    }
+
+    .logo {
+        max-width: 235px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .container {
+        animation: none;
+    }
+
+    .boton {
+        transition: none;
     }
 }
 </style>
@@ -87,14 +214,45 @@ p {
 
 <body>
 
-<div class="container">
-    <h1>¡Bienvenido!</h1>
-    <h1>Restaurante La Costa</h1>
-    <p>Seleccione una opción</p>
+<main class="container">
 
-    <a class="boton bebidas" href="pdf/Menu Bebidas.pdf" target="_blank">🍹 Menú de Bebidas</a>
-    <a class="boton comida" href="pdf/Menu Rest Costa.pdf" target="_blank">🍽️ Menú de Comida</a>
-</div>
+    <img class="logo"
+         src="img/logo.webp"
+         alt="Restaurante La Costa - 海滨酒家">
+
+    <div class="separador">❖</div>
+
+    <h1>¡Bienvenidos!</h1>
+
+    <p class="descripcion">
+        Disfrute de nuestros sabores y especialidades.
+        <br>
+        Seleccione nuestro menú.
+    </p>
+
+    <a class="boton comida"
+       href="pdf/Menu Rest Costa.pdf"
+       target="_blank"
+       rel="noopener">
+        🍽️ Menú de Comidas
+    </a>
+
+    <a class="boton bebidas"
+       href="pdf/Menu Bebidas.pdf"
+       target="_blank"
+       rel="noopener">
+        🍹 Menú de Bebidas
+    </a>
+
+    <div class="separador">❖</div>
+
+    <footer class="footer">
+        GRACIAS POR PREFERIRNOS
+        <br>
+        DESDE 2001
+    </footer>
+
+</main>
 
 </body>
 </html>
